@@ -499,12 +499,9 @@
   <button class="main-tab-btn" data-tab="digital" onclick="showMainTab('digital', this)" data-i18n="tab-digital">💻 Digital</button>
   <button class="main-tab-btn" data-tab="qgt" onclick="showMainTab('qgt', this)" data-i18n="tab-qgt">📉 Quận giảm thị phần</button>
   <button class="main-tab-btn" data-tab="tp" onclick="showMainTab('tp', this)" data-i18n="tab-tp">🥧 Thị phần</button>
-  <button class="main-tab-btn" data-tab="cd" onclick="showMainTab('cd', this)" data-i18n="tab-cd">📞 Kênh CĐ T11</button>
-  <button class="main-tab-btn" data-tab="cd12" onclick="showMainTab('cd12', this)" data-i18n="tab-cd12">📞 Kênh CĐ T12</button>
-  <button class="main-tab-btn" data-tab="pdv" onclick="showMainTab('pdv', this)" data-i18n="tab-pdv">🏪 Kênh PDV T11</button>
-  <button class="main-tab-btn" data-tab="pdv12" onclick="showMainTab('pdv12', this)" data-i18n="tab-pdv12">🏪 Kênh PDV T12</button>
-  <button class="main-tab-btn" data-tab="pr" onclick="showMainTab('pr', this)" data-i18n="tab-pr">🧑‍💼 Kênh PR T11</button>
-  <button class="main-tab-btn" data-tab="pr12" onclick="showMainTab('pr12', this)" data-i18n="tab-pr12">🧑‍💼 Kênh PR T12</button>
+  <button class="main-tab-btn" data-tab="cd" onclick="showMainTab('cd', this)" data-i18n="tab-cd">📞 Kênh CĐ</button>
+  <button class="main-tab-btn" data-tab="pdv" onclick="showMainTab('pdv', this)" data-i18n="tab-pdv">🏪 Kênh PDV</button>
+  <button class="main-tab-btn" data-tab="pr" onclick="showMainTab('pr', this)" data-i18n="tab-pr">🧑‍💼 Kênh PR</button>
 </div>
 
 <div id="tabpanel-dashboard" class="tab-panel">
@@ -6181,16 +6178,16 @@ const I18N = {
     'qgt-tx-yuyapichis-w19': 'Đảo chiều rõ rệt: từ −348 (T9) lên <strong>+126 (+10,6%)</strong>, mức tăng tốt nhất 4 tháng. Nguyên nhân chính là mạng ổn định trở lại (Cell*h giảm 71% so cùng kỳ) và HUN0184B3U1 phát sóng lại: REG +598, kích hoạt 47 so với 5. Tuy nhiên REG (1.741) vẫn dưới mức T7 (1.849) và sự cố vẫn cao nhất 6 quận (161 lần/9 ngày, chủ yếu HUN0115) → cần xử lý dứt điểm HUN0115 để giữ đà.',
     'tab-qgt': '📉 Quận giảm thị phần',
     'tab-tp': '🥧 Thị phần',
-    'tab-cd': '📞 Kênh CĐ T11',
-    'tab-cd12': '📞 Kênh CĐ T12',
+    'tab-cd': '📞 Kênh CĐ',
+    'tab-cd12': 'Kênh CĐ',
     'cd12-h3': 'Kết Quả Kênh CĐ (FIX) – T12 / 2026 &nbsp;·&nbsp; Chưa có số liệu T12 (cập nhật 02/12/2026)',
     'cd12-note': '• Nguồn: file "REPORTE FIX - Diciembre.xlsx" (Drive). Tại 02/12/2026 nhân viên mới chuyển file sang T12: có 52 mã kênh với chỉ tiêu (Meta Postpago tổng 2.830), chưa có số kích hoạt T12.<br>• Thẻ sẽ được dựng đầy đủ (KPI, bảng chi tiết, biểu đồ, phân tích) khi nhân viên cập nhật số liệu T12. Số chốt T11 xem thẻ "Kênh CĐ T11".',
-    'tab-pdv': '🏪 Kênh PDV T11',
-    'tab-pdv12': '🏪 Kênh PDV T12',
+    'tab-pdv': '🏪 Kênh PDV',
+    'tab-pdv12': 'Kênh PDV',
     'pdv12-h3': 'Kết Quả Kênh PDV (AC chăm sóc điểm bán) – T12 / 2026 &nbsp;·&nbsp; Chưa có số liệu T12 (cập nhật 02/12/2026)',
     'pdv12-note': '• Nguồn: Google Sheet "PDV ACTIVACIONES Y VISITAS". Tại 02/12/2026 tab RESUMEN (visitas) đã chuyển sang T12 nhưng ngày cắt số liệu chưa xác nhận; tab QLIK_MONTHN vẫn là chips T11 nên chưa có chips T12.<br>• Thẻ sẽ được dựng đầy đủ (visitas 2 lần/tháng, chips theo AC, PDV giảm chips) khi có chips T12 và ngày cắt Visitas. Số chốt T11 xem thẻ "Kênh PDV T11".',
-    'tab-pr': '🧑‍💼 Kênh PR T11',
-    'tab-pr12': '🧑‍💼 Kênh PR T12',
+    'tab-pr': '🧑‍💼 Kênh PR',
+    'tab-pr12': 'Kênh PR',
     'pr12-h3': 'Kết Quả Kênh PR (Promotores – AF quản lý) – T12 / 2026 &nbsp;·&nbsp; Chưa có số liệu T12 (cập nhật 02/12/2026)',
     'pr12-note': '• Nguồn: Google Sheet "REPORTES CANAL PROMOTOR". Tại 02/12/2026 PR_CHANNEL đã chuyển sang T12: 44 mã PR, 3 AF (T11 là 54 mã, 4 AF); mới có số kích hoạt ngày 01/12.<br>• Thẻ sẽ được dựng đầy đủ (Phần 1 theo AF, Phần 2 theo PR, biểu đồ, phân tích) khi có thêm số liệu T12. Thẻ "Kênh PR T11" giữ số liệu đến 25/11/2026.',
     'pdv-tag': 'Kênh PDV',
@@ -6678,16 +6675,16 @@ const I18N = {
     'qgt-tx-yuyapichis-w19': 'Giro claro: de −348 (sep.) a <strong>+126 (+10,6%)</strong>, el mejor resultado en 4 meses. Causa principal: la red se estabiliza (Cell*h −71% vs mismo periodo) y HUN0184B3U1 vuelve al aire: REG +598, activaciones 47 vs 5. Pero el REG (1.741) sigue por debajo de julio (1.849) y las incidencias siguen siendo las más altas de los 6 distritos (161 en 9 días, sobre todo HUN0115) → resolver HUN0115 para mantener la tendencia.',
     'tab-qgt': '📉 Distritos con caída de participación',
     'tab-tp': '🥧 Participación',
-    'tab-cd': '📞 Canal Fijo T11',
-    'tab-cd12': '📞 Canal Fijo T12',
+    'tab-cd': '📞 Canal Fijo',
+    'tab-cd12': 'Canal Fijo',
     'cd12-h3': 'Resultados Canal Fijo (FIX) – Dic 2026 &nbsp;·&nbsp; Sin datos de diciembre (al 02/12/2026)',
     'cd12-note': '• Fuente: archivo "REPORTE FIX - Diciembre.xlsx" (Drive). Al 02/12/2026 el archivo ya pasó a diciembre: 52 códigos con meta (Meta Postpago total 2.830), aún sin activaciones de diciembre.<br>• La tarjeta se completará (KPI, tablas, gráficos, análisis) cuando el personal cargue los datos de diciembre. El cierre de noviembre está en la tarjeta "Canal Fijo T11".',
-    'tab-pdv': '🏪 Canal PDV T11',
-    'tab-pdv12': '🏪 Canal PDV T12',
+    'tab-pdv': '🏪 Canal PDV',
+    'tab-pdv12': 'Canal PDV',
     'pdv12-h3': 'Resultados Canal PDV (AC) – Dic 2026 &nbsp;·&nbsp; Sin datos de diciembre (al 02/12/2026)',
     'pdv12-note': '• Fuente: Google Sheet "PDV ACTIVACIONES Y VISITAS". Al 02/12/2026 la pestaña RESUMEN (visitas) ya es de diciembre pero la fecha de corte no está confirmada; QLIK_MONTHN aún contiene los chips de noviembre, por lo que no hay chips de diciembre.<br>• La tarjeta se completará (visitas 2/mes, chips por AC, PDV con baja) cuando haya chips de diciembre y fecha de corte. El cierre de noviembre está en "Canal PDV T11".',
-    'tab-pr': '🧑‍💼 Canal PR T11',
-    'tab-pr12': '🧑‍💼 Canal PR T12',
+    'tab-pr': '🧑‍💼 Canal PR',
+    'tab-pr12': 'Canal PR',
     'pr12-h3': 'Resultados Canal PR (Promotores – AF) – Dic 2026 &nbsp;·&nbsp; Sin datos de diciembre (al 02/12/2026)',
     'pr12-note': '• Fuente: Google Sheet "REPORTES CANAL PROMOTOR". Al 02/12/2026 PR_CHANNEL ya pasó a diciembre: 44 códigos PR, 3 AF (noviembre: 54 códigos, 4 AF); solo hay activaciones del 01/12.<br>• La tarjeta se completará (Parte 1 por AF, Parte 2 por PR, gráficos, análisis) cuando haya más datos de diciembre. La tarjeta "Canal PR T11" conserva los datos al 25/11/2026.',
     'pdv-tag': 'Canal PDV',
@@ -7175,16 +7172,16 @@ const I18N = {
     'qgt-tx-yuyapichis-w19': 'Clear turnaround: from −348 (Sep) to <strong>+126 (+10.6%)</strong>, the best in 4 months. Main driver: the network is stable again (Cell*h −71% vs same period) and HUN0184B3U1 is back on air: REG +598, activations 47 vs 5. But REG (1,741) is still below July (1,849) and incidents remain the highest of the 6 districts (161 in 9 days, mainly HUN0115) → fix HUN0115 to keep the momentum.',
     'tab-qgt': '📉 Districts losing share',
     'tab-tp': '🥧 Market share',
-    'tab-cd': '📞 Fixed channel T11',
-    'tab-cd12': '📞 Fixed channel T12',
+    'tab-cd': '📞 Fixed channel',
+    'tab-cd12': 'Fixed channel',
     'cd12-h3': 'Results Fixed channel (FIX) – Dec 2026 &nbsp;·&nbsp; No December data yet (as of 02/12/2026)',
     'cd12-note': '• Source: file "REPORTE FIX - Diciembre.xlsx" (Drive). As of 02/12/2026 the file has moved to December: 52 channel codes with targets (total Postpaid target 2,830), no December activations yet.<br>• The card will be completed (KPIs, tables, charts, analysis) once staff load December data. November final is in the "Fixed channel T11" card.',
-    'tab-pdv': '🏪 POS channel T11',
-    'tab-pdv12': '🏪 POS channel T12',
+    'tab-pdv': '🏪 POS channel',
+    'tab-pdv12': 'POS channel',
     'pdv12-h3': 'Results POS channel (AC) – Dec 2026 &nbsp;·&nbsp; No December data yet (as of 02/12/2026)',
     'pdv12-note': '• Source: Google Sheet "PDV ACTIVACIONES Y VISITAS". As of 02/12/2026 the RESUMEN tab (visits) is already December but its cut-off date is unconfirmed; QLIK_MONTHN still holds November chips, so there are no December chips yet.<br>• The card will be completed (2 visits/month, chips by AC, POS with drops) once December chips and the visits cut-off are available. November final is in "POS channel T11".',
-    'tab-pr': '🧑‍💼 PR channel T11',
-    'tab-pr12': '🧑‍💼 PR channel T12',
+    'tab-pr': '🧑‍💼 PR channel',
+    'tab-pr12': 'PR channel',
     'pr12-h3': 'Results PR channel (Promoters – AF) – Dec 2026 &nbsp;·&nbsp; No December data yet (as of 02/12/2026)',
     'pr12-note': '• Source: Google Sheet "REPORTES CANAL PROMOTOR". As of 02/12/2026 PR_CHANNEL has moved to December: 44 PR codes, 3 AFs (November: 54 codes, 4 AFs); only 01/12 activations so far.<br>• The card will be completed (Part 1 by AF, Part 2 by PR, charts, analysis) as more December data arrives. The "PR channel T11" card keeps data to 25/11/2026.',
     'pdv-tag': 'POS channel',
@@ -7524,11 +7521,10 @@ function showMainTab(tab, btnEl){
   var panel = document.getElementById('tabpanel-' + tab);
   if(panel) panel.style.display = 'block';
   document.querySelectorAll('#mainTabs .main-tab-btn').forEach(function(b){ b.classList.remove('active'); });
-  if(btnEl){ btnEl.classList.add('active'); }
-  else {
-    var btn = document.querySelector('#mainTabs .main-tab-btn[data-tab="' + tab + '"]');
-    if(btn) btn.classList.add('active');
-  }
+  var navKey = tab.replace(/^(cd|pdv|pr)12$/, '$1');
+  var navBtn = document.querySelector('#mainTabs .main-tab-btn[data-tab="' + navKey + '"]');
+  if(navBtn){ navBtn.classList.add('active'); }
+  else if(btnEl){ btnEl.classList.add('active'); }
   try{ localStorage.setItem('bitel_main_tab', tab); }catch(e){}
   // Charts inside a tab that was display:none at creation time get 0-size
   // canvases; force every Chart.js instance to recompute its size now that
@@ -8620,30 +8616,22 @@ function tpCharts(A, dl, l, T){
 })();
 </script>
 <!-- MONTHBAR-JS -->
-<style>.mbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-size:0.8rem;}.mbar b{color:#003a70;margin-right:4px;}
-.mbar button{border:1.5px solid #0057A8;background:#fff;color:#0057A8;border-radius:16px;padding:4px 12px;font-weight:700;cursor:pointer;font-size:0.78rem;}
-.mbar button.on{background:#0057A8;color:#FFD100;}
-.ana-box{background:#fffdf3;border:1px solid #f1df9a;border-left:6px solid #FFD100;border-radius:8px;padding:12px 16px;margin:10px 0 4px;font-size:0.84rem;line-height:1.55;color:#1d2b3a;}
-.ana-box h5{margin:0 0 6px;color:#0057A8;font-size:0.92rem;}.ana-box ul{margin:4px 0 6px 18px;padding:0;}.ana-box li{margin:2px 0;}
-.ana-box .act{background:#eef5fc;border-radius:6px;padding:7px 12px;margin-top:6px;}.ana-box .act b{color:#003a70;}</style>
+<style>.mbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font-size:0.85rem;}.mbar b{margin-right:2px;}
+.mbar button{border:1.5px solid #0057A8;background:#fff;color:#0057A8;border-radius:18px;padding:6px 18px;font-weight:700;cursor:pointer;font-size:0.85rem;}
+.mbar button:hover{background:#e8f1fb;}.mbar button.on{background:#0057A8;color:#FFD100;}</style>
 <script>
 (function(){
+  var MONTHS=[['','T11 / 2026'],['12','T12 / 2026']];
   function build(){
-    ['cd','pdv'].forEach(function(tab){
-      var live=document.getElementById('tabpanel-'+tab); if(!live) return;
-      var arch=[].slice.call(document.querySelectorAll('.tab-panel[data-arch="'+tab+'"]')).sort(function(a,b){return b.getAttribute('data-ym')-a.getAttribute('data-ym');});
-      if(!arch.length) return;
-      var panels=[live].concat(arch);
-      panels.forEach(function(p){
-        if(p.querySelector(':scope > .mbar')) return;
-        var bar=document.createElement('div'); bar.className='mbar'; bar.innerHTML='<b>📅 Chọn tháng:</b>';
-        panels.forEach(function(q){
-          var b=document.createElement('button'); b.type='button';
-          if(q===live){var mm=(q.querySelector('h3')||{}).textContent||'';mm=mm.match(/T(\d{1,2}) \/ (\d{4})/);b.textContent=mm?('Tháng '+('0'+mm[1]).slice(-2)+'/'+mm[2]+' (đang cập nhật)'):'Tháng hiện tại (đang cập nhật)';}else b.textContent=q.getAttribute('data-label');
-          if(q===p) b.className='on';
-          b.onclick=function(){ var id=q.id.replace('tabpanel-',''); showMainTab(id, document.querySelector('#mainTabs .main-tab-btn[data-tab="'+tab+'"]'));
-            try{localStorage.setItem('bitel_main_tab',tab);}catch(e){} window.scrollTo(0,0); };
-          bar.appendChild(b);
+    ['cd','pdv','pr'].forEach(function(ch){
+      MONTHS.forEach(function(cur){
+        var p=document.getElementById('tabpanel-'+ch+cur[0]); if(!p||p.querySelector(':scope > .mbar')) return;
+        var bar=document.createElement('div'); bar.className='mbar'; bar.innerHTML='<b>📅</b>';
+        MONTHS.forEach(function(m){
+          var id=ch+m[0], btn=document.createElement('button'); btn.type='button'; btn.textContent=m[1];
+          if(m[0]===cur[0]) btn.className='on';
+          btn.onclick=function(){ showMainTab(id); window.scrollTo(0,0); };
+          bar.appendChild(btn);
         });
         p.insertBefore(bar,p.firstChild);
       });
