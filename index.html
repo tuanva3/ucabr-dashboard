@@ -7603,10 +7603,239 @@ var I18N_FB = {
 var I18N_FB_ATTR = {
   'Lọc...': {es:'Filtrar...', en:'Filter...'}, 'VD: UCA0005': {es:'Ej.: UCA0005', en:'e.g. UCA0005'},
   'Xóa lọc': {es:'Borrar filtro', en:'Clear filter'}, 'Lên đầu trang': {es:'Ir arriba', en:'Back to top'},
-  'Đăng xuất': {es:'Cerrar sesión', en:'Log out'}
+  'Đăng xuất': {es:'Cerrar sesión', en:'Log out'},
+  '🔍 Lọc theo mã PDV, AC, BC, loại PDV…': {es:'🔍 Filtrar por código de PDV, AC, BC, tipo de PDV…', en:'🔍 Filter by POS code, AC, BC, POS type…'}
 };
 var I18N_FB_VN = /[ăâđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
 var I18N_FB_ORIG = new WeakMap();
+// ── I18N PDV (02/12/2026): dịch ES/EN cho thẻ "Kênh PDV" (nội dung do script pdv_render tự sinh bằng tiếng Việt) ──
+// Chạy trên từng text node trong #tabpanel-pdv; không nằm trong vùng bị script tự động ghi đè nên giữ nguyên khi PDV được cập nhật hằng ngày.
+// Quy tắc: so khớp theo cả câu (có ^ $) để chèn đúng số liệu; Tn → tên tháng; câu mới chưa có quy tắc sẽ vẫn hiện tiếng Việt.
+var I18N_PDV_MES = {
+  es: ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+  en: ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+};
+var I18N_PDV = {
+  es: [
+    // KPI
+    [/^🏪 PDV quản lý$/, '🏪 PDV a cargo'],
+    [/^✅ Visitas OK \(2 lần\/tháng\)$/, '✅ Visitas OK (2 veces/mes)'],
+    [/Nhịp chuẩn:/, 'Ritmo esperado:'],
+    [/^👣 Đã thăm ≥1 lần$/, '👣 Visitados ≥1 vez'],
+    [/Chưa thăm:/, 'Sin visitar:'],
+    // Cabeceras y totales
+    [/^PDV quản lý$/, 'PDV a cargo'],
+    [/^Visitas OK \(2 lần\)$/, 'Visitas OK (2 veces)'],
+    [/^Thăm ≥1 lần$/, 'Visitados ≥1 vez'],
+    [/^Chưa thăm$/, 'Sin visitar'],
+    [/^Trạng thái$/, 'Estado'],
+    [/^Đạt nhịp$/, 'En ritmo'],
+    [/^Chú ý$/, 'Atención'],
+    [/^Nguy cấp$/, 'Crítico'],
+    [/^Cộng (UCABC0\d)(.*)$/, 'Subtotal $1$2'],
+    [/^TỔNG UCABR(.*)$/, 'TOTAL UCABR$1'],
+    [/^TỔNG$/, 'TOTAL'],
+    [/^Tổng$/, 'Total'],
+    [/^Khác$/, 'Otros'],
+    [/^Số PDV$/, 'N.º PDV'],
+    [/^PDV có bán$/, 'PDV con venta'],
+    [/^% PDV có bán$/, '% PDV con venta'],
+    [/^Tên PDV$/, 'Nombre del PDV'],
+    [/^Quận$/, 'Distrito'],
+    [/^Loại PDV$/, 'Tipo de PDV'],
+    [/^Tất cả AC$/, 'Todos los AC'],
+    // Títulos
+    [/^🏷️ Visitas OK Theo Loại PDV \(Q = số PDV, OK = đã thăm đủ 2 lần\)$/, '🏷️ Visitas OK por tipo de PDV (Q = n.º de PDV, OK = con las 2 visitas completas)'],
+    [/^📊 Chips (\w+) vs (\w+) \(cùng kỳ\) Theo AC$/, '📊 Chips $1 vs $2 (mismo periodo) por AC'],
+    [/^📊 % Visitas OK Theo AC \(vạch đứt = nhịp chuẩn ([\d,.]+%)\)$/, '📊 % Visitas OK por AC (línea punteada = ritmo esperado $1)'],
+    [/^📦 Chi Tiết Gói Cước Theo AC \((\w+), Qlik cột product_code\)$/, '📦 Detalle de planes por AC ($1, Qlik columna product_code)'],
+    [/^🔎 Chi Tiết Từng PDV \((\d+) PDV · (\d+) PDV chưa bán chip (\w+)\)$/, '🔎 Detalle por PDV ($1 PDV · $2 PDV sin venta de chips en $3)'],
+    [/^🧭 Phân tích thăm PDV$/, '🧭 Análisis de visitas a PDV'],
+    [/^🧭 Phân tích bán chips theo AC$/, '🧭 Análisis de venta de chips por AC'],
+    [/^🧭 Phân tích PDV giảm sản lượng$/, '🧭 Análisis de PDV con baja de volumen'],
+    [/^👉 Đề xuất điều hành:$/, '👉 Propuestas de gestión:'],
+    [/^📌 Ghi chú:$/, '📌 Notas:'],
+    // Análisis de visitas
+    [/^\(PDV được thăm đủ 2 lần\):$/, '(PDV con las 2 visitas completas):'],
+    [/^so với nhịp chuẩn ([\d,.]+%) →$/, 'frente al ritmo esperado de $1 →'],
+    [/^chậm ([\d,.]+) điểm$/, '$1 pts por debajo'],
+    [/^vượt ([\d,.]+) điểm$/, '$1 pts por encima'],
+    [/^(\d+) PDV đã thăm ≥1 lần \(([\d,.]+%)\),$/, '$1 PDV visitados ≥1 vez ($2),'],
+    [/^(\d+) PDV chưa được thăm lần nào$/, '$1 PDV sin ninguna visita'],
+    [/^\. Còn thiếu khoảng$/, '. Faltan aprox.'],
+    [/^([\d.,]+) lượt thăm$/, '$1 visitas'],
+    [/^để mọi PDV đủ 2 lần → mỗi AC cần ≈$/, 'para que todos los PDV completen 2 visitas → cada AC necesita ≈'],
+    [/^([\d.,]+) lượt\/ngày$/, '$1 visitas/día'],
+    [/^trong (\d+) ngày còn lại\.$/, 'en los $1 días restantes.'],
+    [/^AC tốt nhất:$/, 'Mejor AC:'],
+    [/^\(([\d,.]+%)\); yếu nhất:$/, '($1); más bajo:'],
+    [/^\(([\d,.]+%), mới (\d+\/\d+) PDV\)\.$/, '($1, solo $2 PDV).'],
+    [/^Loại PDV có tỷ lệ OK thấp nhất:$/, 'Tipo de PDV con menor % de OK:'],
+    [/^(\d+) AC dưới 70% nhịp \((.*)\): yêu cầu gửi lộ trình thăm theo ngày, ưu tiên PDV chưa thăm lần nào\.$/, '$1 AC por debajo del 70% del ritmo ($2): solicitar su ruta de visitas por día, priorizando los PDV sin ninguna visita.'],
+    [/^Ưu tiên lần thăm thứ 2 cho PDV Oro \/ Plata \/ Prime \(sản lượng lớn\) trước PDV Bronce\.$/, 'Priorizar la 2.ª visita en los PDV Oro / Plata / Prime (alto volumen) antes que en los PDV Bronce.'],
+    [/^Kèm cặp (\S+): đi cùng 1 buổi để kiểm tra cách thăm và ghi nhận trên hệ thống\.$/, 'Acompañar a $1: salir juntos 1 jornada para revisar cómo visita y cómo registra en el sistema.'],
+    // Análisis de venta de chips
+    [/^Chips (\w+) đến (\d{1,2}\/\d{1,2}):$/, 'Chips $1 al $2:'],
+    [/^vs (\w+) cùng kỳ ([\d.]+) →$/, 'vs $1 mismo periodo $2 →'],
+    [/^\. Theo nhịp hiện tại, cuối tháng ≈$/, '. Al ritmo actual, a fin de mes ≈'],
+    [/^Theo BC:(.*)$/, 'Por BC:$1'],
+    [/^(\d+) AC giảm \((.*)\) – nhóm giảm chiếm ([\d.]+) chips\.$/, '$1 AC con baja ($2) – el grupo en baja suma $3 chips.'],
+    [/^(\d+\/\d+) PDV có bán \(([\d,.]+%)\); (\d+) PDV chưa bán chip nào trong tháng\.$/, '$1 PDV con venta ($2); $3 PDV sin venta de chips en el mes.'],
+    [/^Cơ cấu: New line ([\d,.]+%) · MNP chỉ ([\d,.]+%) \((\d+)\) · Pre→Post ([\d,.]+%) – MNP tại PDV còn rất thấp\.$/, 'Estructura: New line $1 · MNP solo $2 ($3) · Pre→Post $4 – el MNP en los PDV sigue siendo muy bajo.'],
+    [/^Lưu ý:$/, 'Nota:'],
+    [/^có tỷ lệ thăm OK cao nhất \(([\d,.]+%)\) nhưng chips ([-+]?[\d.]+) so cùng kỳ → thăm chưa chuyển thành bán hàng, cần kiểm tra chất lượng lần thăm \(tồn SIM, trưng bày, chính sách hoa hồng\)\.$/, 'tiene el mayor % de visitas OK ($1) pero sus chips están en $2 frente al mismo periodo → las visitas aún no se convierten en ventas; revisar la calidad de las visitas (stock de SIM, exhibición, política de comisiones).'],
+    [/^Họp riêng (.*): mỗi AC báo cáo nguyên nhân giảm tại 10 PDV trong danh sách Phần 3 và kế hoạch phục hồi\.$/, 'Reunión individual con $1: cada AC reporta la causa de la baja en los 10 PDV de la lista de la Parte 3 y su plan de recuperación.'],
+    [/^Kích hoạt lại (\d+) PDV chưa bán: kiểm tra tồn chip, nhu cầu đổi PDV khác cùng khu vực\.$/, 'Reactivar los $1 PDV sin venta: revisar el stock de chips y evaluar cambiarlos por otro PDV de la misma zona.'],
+    [/^Đặt mục tiêu MNP tối thiểu cho mỗi PDV Oro\/Plata \(vd 2 MNP\/tuần\) và nhắc trong nhóm AC UCABR\.$/, 'Fijar una meta mínima de MNP para cada PDV Oro/Plata (ej. 2 MNP/semana) y recordarla en el grupo AC UCABR.'],
+    // Top 10 PDV con baja
+    [/^Toàn chi nhánh:$/, 'Toda la sucursal:'],
+    [/^PDV bán ít hơn cùng kỳ, tổng$/, 'PDV vendieron menos que en el mismo periodo, en total'],
+    [/^chips\s+·\s+10 PDV giảm nhiều nhất của mỗi AC \((\d+) PDV\) chiếm$/, 'chips · los 10 PDV con mayor baja de cada AC ($1 PDV) suman'],
+    [/^\(([\d,.]+%) mức giảm\)\. Danh sách này được gửi hằng ngày cho từng AC qua nhóm WhatsApp "AC UCABR"\.$/, '($1 de la baja). Esta lista se envía a diario a cada AC por el grupo de WhatsApp "AC UCABR".'],
+    [/^(– .*?)\s+\|\s+(\d+\/\d+) PDV giảm, tổng ([-+]?[\d.]+) chips\s+\|\s+Top 10: ([-+]?[\d.]+) \(([\d,.]+%) mức giảm\)$/, '$1 | $2 PDV en baja, total $3 chips | Top 10: $4 ($5 de la baja)'],
+    [/^\(([\d,.]+%)\) bán ít hơn cùng kỳ (\w+), tổng giảm$/, '($1) vendieron menos que en el mismo periodo de $2; baja total de'],
+    [/^chips; 10 PDV giảm nhiều nhất của mỗi AC chiếm$/, 'chips; los 10 PDV con mayor baja de cada AC concentran'],
+    [/^→ tập trung xử lý nhóm này là đủ để thu hẹp phần lớn mức giảm\.$/, '→ basta con enfocarse en este grupo para reducir la mayor parte de la baja.'],
+    [/^PDV hạng Oro\/Plata\/Prime nằm trong danh sách, tổng ([-+]?[\d.]+) chips – đây là điểm bán lớn đang suy giảm, rủi ro mất về đối thủ\.$/, 'PDV de categoría Oro/Plata/Prime figuran en la lista, total $1 chips – son puntos de venta grandes en declive, con riesgo de pasarse a la competencia.'],
+    [/^tháng trước bán ≥5 nhưng tháng này$/, 'que el mes anterior vendieron ≥5 pero este mes'],
+    [/^chưa bán chip nào$/, 'no han vendido ningún chip'],
+    [/^AC có tỷ lệ PDV giảm cao nhất:$/, 'AC con mayor proporción de PDV en baja:'],
+    [/^Mỗi ngày AC phản hồi trong nhóm cho 10 PDV được gửi: đã thăm chưa, nguyên nhân \(hết chip \/ đối thủ \/ chủ PDV\), cam kết số bán\.$/, 'Cada día el AC responde en el grupo sobre los 10 PDV enviados: si ya los visitó, la causa (sin stock de chips / competencia / dueño del PDV) y su compromiso de venta.'],
+    [/^Ưu tiên thăm ngay (\d+) PDV "mất bán" \(0 chip tháng này\) – xác minh còn hoạt động hay chuyển sang đối thủ\.$/, 'Visitar de inmediato los $1 PDV "sin venta" (0 chips este mes) – verificar si siguen activos o pasaron a la competencia.'],
+    [/^Theo dõi lại sau 7 ngày: PDV nào vẫn giảm → xem xét chính sách hỗ trợ hoặc thay PDV\.$/, 'Volver a revisar a los 7 días: los PDV que sigan en baja → evaluar política de apoyo o reemplazar el PDV.'],
+    // Notas
+    [/^• Nguồn: Google Sheet "PDV ACTIVACIONES Y VISITAS" – sheet RESUMEN \(visitas\), PDV_CHANNEL \(mã AC cột C, mã PDV cột F, chips (\w+) cột G, (\w+) cột H, ± cột I\), QLIK_MONTHN \(loại thuê bao cột O, gói cước cột N\)\.$/, '• Fuente: Google Sheet "PDV ACTIVACIONES Y VISITAS" – hoja RESUMEN (visitas), PDV_CHANNEL (código AC col. C, código PDV col. F, chips $1 col. G, $2 col. H, ± col. I), QLIK_MONTHN (tipo de suscriptor col. O, plan col. N).'],
+    [/^= PDV được AC thăm đủ 2 lần trong tháng \(chỉ tiêu chính để đánh giá AC\)\.$/, '= PDV con las 2 visitas completas en el mes (indicador principal para evaluar a los AC).'],
+    [/^Nhịp chuẩn$/, 'Ritmo esperado'],
+    [/^= ngày (\d+\/\d+) = ([\d,.]+%)\. Đạt nhịp: % OK ≥ nhịp; Chú ý: ≥ 70% nhịp; Nguy cấp: thấp hơn\.$/, '= día $1 = $2. En ritmo: % OK ≥ ritmo; Atención: ≥ 70% del ritmo; Crítico: por debajo.'],
+    [/^• Chips (\w+): kích hoạt đến (\d{1,2}\/\d{1,2}\/\d{4}); (\w+): số cùng kỳ theo cột H của sheet PDV_CHANNEL\.$/, '• Chips $1: activaciones al $2; $3: cifra del mismo periodo según la columna H de la hoja PDV_CHANNEL.'],
+    [/^• MNP \+ New line \+ Pre→Post CM = tổng chips (\w+) \(đã đối chiếu khớp cột G\)\.$/, '• MNP + New line + Pre→Post CM = total de chips $1 (conciliado con la columna G).'],
+    [/cùng kỳ/g, 'mismo periodo']
+  ],
+  en: [
+    // KPI
+    [/^🏪 PDV quản lý$/, '🏪 POS managed'],
+    [/^✅ Visitas OK \(2 lần\/tháng\)$/, '✅ Visits OK (2/month)'],
+    [/Nhịp chuẩn:/, 'Expected pace:'],
+    [/^👣 Đã thăm ≥1 lần$/, '👣 Visited ≥1 time'],
+    [/Chưa thăm:/, 'Not visited:'],
+    // Headers and totals
+    [/^PDV quản lý$/, 'POS managed'],
+    [/^Visitas OK \(2 lần\)$/, 'Visits OK (2 visits)'],
+    [/^Thăm ≥1 lần$/, 'Visited ≥1 time'],
+    [/^Chưa thăm$/, 'Not visited'],
+    [/^Trạng thái$/, 'Status'],
+    [/^Đạt nhịp$/, 'On pace'],
+    [/^Chú ý$/, 'Watch'],
+    [/^Nguy cấp$/, 'Critical'],
+    [/^Cộng (UCABC0\d)(.*)$/, 'Subtotal $1$2'],
+    [/^TỔNG UCABR(.*)$/, 'TOTAL UCABR$1'],
+    [/^TỔNG$/, 'TOTAL'],
+    [/^Tổng$/, 'Total'],
+    [/^Khác$/, 'Others'],
+    [/^Số PDV$/, 'No. of POS'],
+    [/^PDV có bán$/, 'POS with sales'],
+    [/^% PDV có bán$/, '% POS with sales'],
+    [/^Tên PDV$/, 'POS name'],
+    [/^Quận$/, 'District'],
+    [/^Loại PDV$/, 'POS type'],
+    [/^Tất cả AC$/, 'All ACs'],
+    [/^Código PDV$/, 'POS code'],
+    [/^Sub tipo$/, 'Sub type'],
+    [/^% Visitas OK$/, '% Visits OK'],
+    [/^Visitas OK$/, 'Visits OK'],
+    // Titles
+    [/^🏷️ Visitas OK Theo Loại PDV \(Q = số PDV, OK = đã thăm đủ 2 lần\)$/, '🏷️ Visits OK by POS type (Q = no. of POS, OK = visited twice)'],
+    [/^📊 Chips (\w+) vs (\w+) \(cùng kỳ\) Theo AC$/, '📊 Chips $1 vs $2 (same period) by AC'],
+    [/^📊 % Visitas OK Theo AC \(vạch đứt = nhịp chuẩn ([\d,.]+%)\)$/, '📊 % Visits OK by AC (dashed line = expected pace $1)'],
+    [/^📦 Chi Tiết Gói Cước Theo AC \((\w+), Qlik cột product_code\)$/, '📦 Plan detail by AC ($1, Qlik column product_code)'],
+    [/^🔎 Chi Tiết Từng PDV \((\d+) PDV · (\d+) PDV chưa bán chip (\w+)\)$/, '🔎 Detail by POS ($1 POS · $2 POS with no chip sales in $3)'],
+    [/^🧭 Phân tích thăm PDV$/, '🧭 Analysis of POS visits'],
+    [/^🧭 Phân tích bán chips theo AC$/, '🧭 Analysis of chip sales by AC'],
+    [/^🧭 Phân tích PDV giảm sản lượng$/, '🧭 Analysis of POS with lower volume'],
+    [/^👉 Đề xuất điều hành:$/, '👉 Recommended actions:'],
+    [/^📌 Ghi chú:$/, '📌 Notes:'],
+    // Visit analysis
+    [/^\(PDV được thăm đủ 2 lần\):$/, '(POS visited twice):'],
+    [/^so với nhịp chuẩn ([\d,.]+%) →$/, 'vs expected pace of $1 →'],
+    [/^chậm ([\d,.]+) điểm$/, '$1 pts behind'],
+    [/^vượt ([\d,.]+) điểm$/, '$1 pts ahead'],
+    [/^(\d+) PDV đã thăm ≥1 lần \(([\d,.]+%)\),$/, '$1 POS visited ≥1 time ($2),'],
+    [/^(\d+) PDV chưa được thăm lần nào$/, '$1 POS never visited'],
+    [/^\. Còn thiếu khoảng$/, '. About'],
+    [/^([\d.,]+) lượt thăm$/, '$1 visits'],
+    [/^để mọi PDV đủ 2 lần → mỗi AC cần ≈$/, 'are still missing for every POS to reach 2 visits → each AC needs ≈'],
+    [/^([\d.,]+) lượt\/ngày$/, '$1 visits/day'],
+    [/^trong (\d+) ngày còn lại\.$/, 'in the remaining $1 days.'],
+    [/^AC tốt nhất:$/, 'Best AC:'],
+    [/^\(([\d,.]+%)\); yếu nhất:$/, '($1); lowest:'],
+    [/^\(([\d,.]+%), mới (\d+\/\d+) PDV\)\.$/, '($1, only $2 POS).'],
+    [/^Loại PDV có tỷ lệ OK thấp nhất:$/, 'POS type with the lowest OK rate:'],
+    [/^(\d+) AC dưới 70% nhịp \((.*)\): yêu cầu gửi lộ trình thăm theo ngày, ưu tiên PDV chưa thăm lần nào\.$/, '$1 ACs below 70% of the pace ($2): request a daily visit route, prioritizing POS never visited.'],
+    [/^Ưu tiên lần thăm thứ 2 cho PDV Oro \/ Plata \/ Prime \(sản lượng lớn\) trước PDV Bronce\.$/, 'Prioritize the 2nd visit at Oro / Plata / Prime POS (high volume) before Bronce POS.'],
+    [/^Kèm cặp (\S+): đi cùng 1 buổi để kiểm tra cách thăm và ghi nhận trên hệ thống\.$/, 'Coach $1: spend 1 session together to check how they visit and record in the system.'],
+    // Chip sales analysis
+    [/^Chips (\w+) đến (\d{1,2}\/\d{1,2}):$/, 'Chips $1 to $2:'],
+    [/^vs (\w+) cùng kỳ ([\d.]+) →$/, 'vs $1 same period $2 →'],
+    [/^\. Theo nhịp hiện tại, cuối tháng ≈$/, '. At the current pace, end of month ≈'],
+    [/^Theo BC:(.*)$/, 'By BC:$1'],
+    [/^(\d+) AC giảm \((.*)\) – nhóm giảm chiếm ([\d.]+) chips\.$/, '$1 ACs down ($2) – the declining group accounts for $3 chips.'],
+    [/^(\d+\/\d+) PDV có bán \(([\d,.]+%)\); (\d+) PDV chưa bán chip nào trong tháng\.$/, '$1 POS with sales ($2); $3 POS with no chip sales this month.'],
+    [/^Cơ cấu: New line ([\d,.]+%) · MNP chỉ ([\d,.]+%) \((\d+)\) · Pre→Post ([\d,.]+%) – MNP tại PDV còn rất thấp\.$/, 'Mix: New line $1 · MNP only $2 ($3) · Pre→Post $4 – MNP at POS is still very low.'],
+    [/^Lưu ý:$/, 'Note:'],
+    [/^có tỷ lệ thăm OK cao nhất \(([\d,.]+%)\) nhưng chips ([-+]?[\d.]+) so cùng kỳ → thăm chưa chuyển thành bán hàng, cần kiểm tra chất lượng lần thăm \(tồn SIM, trưng bày, chính sách hoa hồng\)\.$/, 'has the highest visit OK rate ($1) but chips are at $2 vs the same period → visits are not yet turning into sales; check visit quality (SIM stock, display, commission policy).'],
+    [/^Họp riêng (.*): mỗi AC báo cáo nguyên nhân giảm tại 10 PDV trong danh sách Phần 3 và kế hoạch phục hồi\.$/, 'Individual meeting with $1: each AC reports the cause of the drop at the 10 POS in the Part 3 list and a recovery plan.'],
+    [/^Kích hoạt lại (\d+) PDV chưa bán: kiểm tra tồn chip, nhu cầu đổi PDV khác cùng khu vực\.$/, 'Reactivate the $1 POS with no sales: check chip stock and consider replacing with another POS in the same area.'],
+    [/^Đặt mục tiêu MNP tối thiểu cho mỗi PDV Oro\/Plata \(vd 2 MNP\/tuần\) và nhắc trong nhóm AC UCABR\.$/, 'Set a minimum MNP target for each Oro/Plata POS (e.g. 2 MNP/week) and remind it in the AC UCABR group.'],
+    // Top 10 POS with drop
+    [/^Toàn chi nhánh:$/, 'Whole branch:'],
+    [/^PDV bán ít hơn cùng kỳ, tổng$/, 'POS sold less than the same period, total'],
+    [/^chips\s+·\s+10 PDV giảm nhiều nhất của mỗi AC \((\d+) PDV\) chiếm$/, 'chips · the 10 POS with the largest drop per AC ($1 POS) account for'],
+    [/^\(([\d,.]+%) mức giảm\)\. Danh sách này được gửi hằng ngày cho từng AC qua nhóm WhatsApp "AC UCABR"\.$/, '($1 of the drop). This list is sent daily to each AC via the WhatsApp group "AC UCABR".'],
+    [/^(– .*?)\s+\|\s+(\d+\/\d+) PDV giảm, tổng ([-+]?[\d.]+) chips\s+\|\s+Top 10: ([-+]?[\d.]+) \(([\d,.]+%) mức giảm\)$/, '$1 | $2 POS down, total $3 chips | Top 10: $4 ($5 of the drop)'],
+    [/^\(([\d,.]+%)\) bán ít hơn cùng kỳ (\w+), tổng giảm$/, '($1) sold less than the same period of $2; total drop of'],
+    [/^chips; 10 PDV giảm nhiều nhất của mỗi AC chiếm$/, 'chips; the 10 POS with the largest drop per AC account for'],
+    [/^→ tập trung xử lý nhóm này là đủ để thu hẹp phần lớn mức giảm\.$/, '→ focusing on this group is enough to reduce most of the drop.'],
+    [/^PDV hạng Oro\/Plata\/Prime nằm trong danh sách, tổng ([-+]?[\d.]+) chips – đây là điểm bán lớn đang suy giảm, rủi ro mất về đối thủ\.$/, 'POS ranked Oro/Plata/Prime are on the list, total $1 chips – large points of sale in decline, at risk of moving to competitors.'],
+    [/^tháng trước bán ≥5 nhưng tháng này$/, 'that sold ≥5 last month but this month have'],
+    [/^chưa bán chip nào$/, 'sold no chips'],
+    [/^AC có tỷ lệ PDV giảm cao nhất:$/, 'AC with the highest share of POS in decline:'],
+    [/^Mỗi ngày AC phản hồi trong nhóm cho 10 PDV được gửi: đã thăm chưa, nguyên nhân \(hết chip \/ đối thủ \/ chủ PDV\), cam kết số bán\.$/, 'Each day the AC replies in the group about the 10 POS sent: whether visited, the cause (no chip stock / competitor / POS owner) and the sales commitment.'],
+    [/^Ưu tiên thăm ngay (\d+) PDV "mất bán" \(0 chip tháng này\) – xác minh còn hoạt động hay chuyển sang đối thủ\.$/, 'Visit the $1 "lost sales" POS right away (0 chips this month) – verify whether they are still active or moved to a competitor.'],
+    [/^Theo dõi lại sau 7 ngày: PDV nào vẫn giảm → xem xét chính sách hỗ trợ hoặc thay PDV\.$/, 'Review again after 7 days: POS still declining → consider a support policy or replacing the POS.'],
+    // Notes
+    [/^• Nguồn: Google Sheet "PDV ACTIVACIONES Y VISITAS" – sheet RESUMEN \(visitas\), PDV_CHANNEL \(mã AC cột C, mã PDV cột F, chips (\w+) cột G, (\w+) cột H, ± cột I\), QLIK_MONTHN \(loại thuê bao cột O, gói cước cột N\)\.$/, '• Source: Google Sheet "PDV ACTIVACIONES Y VISITAS" – sheet RESUMEN (visits), PDV_CHANNEL (AC code col. C, POS code col. F, chips $1 col. G, $2 col. H, ± col. I), QLIK_MONTHN (subscriber type col. O, plan col. N).'],
+    [/^= PDV được AC thăm đủ 2 lần trong tháng \(chỉ tiêu chính để đánh giá AC\)\.$/, '= POS visited twice in the month by the AC (main KPI to evaluate ACs).'],
+    [/^Nhịp chuẩn$/, 'Expected pace'],
+    [/^= ngày (\d+\/\d+) = ([\d,.]+%)\. Đạt nhịp: % OK ≥ nhịp; Chú ý: ≥ 70% nhịp; Nguy cấp: thấp hơn\.$/, '= day $1 = $2. On pace: % OK ≥ pace; Watch: ≥ 70% of pace; Critical: lower.'],
+    [/^• Chips (\w+): kích hoạt đến (\d{1,2}\/\d{1,2}\/\d{4}); (\w+): số cùng kỳ theo cột H của sheet PDV_CHANNEL\.$/, '• Chips $1: activations to $2; $3: same-period figure from column H of sheet PDV_CHANNEL.'],
+    [/^• MNP \+ New line \+ Pre→Post CM = tổng chips (\w+) \(đã đối chiếu khớp cột G\)\.$/, '• MNP + New line + Pre→Post CM = total chips $1 (reconciled with column G).'],
+    [/cùng kỳ/g, 'same period']
+  ]
+};
+function i18nPdvText(lang, txt){
+  var rules = I18N_PDV[lang]; if(!rules) return txt;
+  var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(txt); if(!m || !m[2]) return txt;
+  var mes = I18N_PDV_MES[lang];
+  var c = m[2].replace(/\bT(1[0-2]|[1-9])\b/g, function(x, n){ return mes[+n]; });
+  for(var i = 0; i < rules.length; i++){ c = c.replace(rules[i][0], rules[i][1]); }
+  return m[1] + c + m[3];
+}
+// Nhãn biểu đồ của thẻ PDV (legend): dịch theo ngôn ngữ, giữ bản gốc tiếng Việt để quay lại VN
+function i18nPdvCharts(lang){
+  if(!window.Chart || !Chart.instances) return;
+  Object.keys(Chart.instances).forEach(function(id){
+    var ch = Chart.instances[id], cv = ch && ch.canvas;
+    if(!cv || !cv.closest || !cv.closest('#tabpanel-pdv')) return;
+    var changed = false;
+    ch.data.datasets.forEach(function(ds){
+      if(ds._lbl0 === undefined) ds._lbl0 = ds.label;
+      var nl = (lang === 'vi' || !I18N_PDV[lang]) ? ds._lbl0 : i18nPdvText(lang, ds._lbl0);
+      if(ds.label !== nl){ ds.label = nl; changed = true; }
+    });
+    if(changed) ch.update('none');
+  });
+}
 function i18nFallback(lang){
   var dict = I18N[lang] || I18N.vi;
   // 1) Text nodes không có data-i18n
@@ -7614,15 +7843,21 @@ function i18nFallback(lang){
   while((n = w.nextNode())){ nodes.push(n); }
   nodes.forEach(function(node){
     var p = node.parentElement; if(!p || p.closest('script,style,select')) return;
+    var inPdv = !!p.closest('#tabpanel-pdv');
+    if(inPdv && p.closest('#pdvDet tbody, #pdvTop tbody tr:not(.pdv-subtot)')) return;
     var orig = I18N_FB_ORIG.get(node);
     if(orig === undefined){
-      if(!I18N_FB_VN.test(node.textContent)) return;
+      // Thẻ PDV: xử lý mọi text node có chữ (có câu tiếng Việt chỉ dùng dấu á/ó/à… nên không nhận ra bằng I18N_FB_VN)
+      if(!I18N_FB_VN.test(node.textContent) && !(inPdv && /[A-Za-zÀ-ỹ]/.test(node.textContent))) return;
       orig = node.textContent; I18N_FB_ORIG.set(node, orig);
     }
-    if(lang === 'vi' || !I18N_FB[lang]){ node.textContent = orig; return; }
-    var t = orig; I18N_FB[lang].forEach(function(r){ t = t.replace(r[0], r[1]); });
-    node.textContent = t;
+    if(lang === 'vi' || !I18N_FB[lang]){ if(node.textContent !== orig) node.textContent = orig; return; }
+    var t = orig;
+    if(inPdv) t = i18nPdvText(lang, t);
+    I18N_FB[lang].forEach(function(r){ t = t.replace(r[0], r[1]); });
+    if(node.textContent !== t) node.textContent = t;
   });
+  try{ i18nPdvCharts(lang); }catch(e){}
   // 2) placeholder / title
   ['placeholder','title'].forEach(function(a){
     document.querySelectorAll('[' + a + ']').forEach(function(el){
