@@ -4052,6 +4052,23 @@
     <div class="line"></div>
   </div>
 
+    <!-- TY TRONG KICH HOAT THEO NHOM KENH -->
+  <div class="content-row">
+    <div class="chart-card" style="flex:1;">
+      <h4 data-i18n="mix-chart-h4">🥧 Tỷ Trọng Kích Hoạt Theo Nhóm Kênh (T12, ngày 1–6)</h4>
+      <div style="position:relative;height:340px;"><canvas id="chartChannelMix"></canvas></div>
+    </div>
+    <div class="table-card" style="flex:1.2;overflow-x:auto;">
+      <h4 data-i18n="mix-table-h4">📋 Kích Hoạt Theo Nhóm Kênh – T12 so T11 Cùng Kỳ (ngày 1–6)</h4>
+      <table class="stats-table" style="font-size:0.8rem;">
+        <thead><tr><th data-i18n="mix-th-group">Nhóm kênh</th><th>Postpaid</th><th>Prepaid</th><th data-i18n="mix-th-total">Tổng T12</th><th data-i18n="mix-th-share">Tỷ trọng</th><th data-i18n="mix-th-prev">T11 cùng kỳ</th><th>±%</th></tr></thead>
+        <tbody><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#0057A8;margin-right:6px;"></span>Kênh PDV</td><td>89</td><td>692</td><td><strong>781</strong></td><td>48,7%</td><td>783</td><td class="neg">-0,3%</td></tr><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#FFD100;margin-right:6px;"></span>Kênh PR</td><td>64</td><td>191</td><td><strong>255</strong></td><td>15,9%</td><td>339</td><td class="neg">-24,8%</td></tr><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#1a8a3a;margin-right:6px;"></span>Kênh Store</td><td>57</td><td>1</td><td><strong>58</strong></td><td>3,6%</td><td>69</td><td class="neg">-15,9%</td></tr><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#E87722;margin-right:6px;"></span>Kênh ISLA & Mini Store</td><td>28</td><td>7</td><td><strong>35</strong></td><td>2,2%</td><td>34</td><td class="pos">+2,9%</td></tr><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#4FB3E8;margin-right:6px;"></span>Kênh CĐ</td><td>218</td><td>245</td><td><strong>463</strong></td><td>28,9%</td><td>515</td><td class="neg">-10,1%</td></tr><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#7A5BA6;margin-right:6px;"></span>Kênh AB (BiPay)</td><td>1</td><td>10</td><td><strong>11</strong></td><td>0,7%</td><td>24</td><td class="neg">-54,2%</td></tr></tbody>
+        <tfoot><tr><td data-i18n="mix-th-sum">Tổng</td><td>457</td><td>1.146</td><td>1.603</td><td>100%</td><td>1.764</td><td>-9,1%</td></tr></tfoot>
+      </table>
+      <div class="note-box" data-i18n="mix-note">• PDV = Point of Sales + Point of Sales Type 7 · PR = Promotores · Store = Store Channel · ISLA & Mini Store = Islas BITEL + Mini Store · CĐ = CAB Dealer + Dealer Autorizado + Dealer Channel · AB = Agente BiPay + Negocios BiPay</div>
+    </div>
+  </div>
+
   <div class="content-row">
     <div class="chart-card" style="flex:1;">
       <h4 data-i18n="activar-chart-h4">📊 Biểu Đồ Cột Chồng – Kích Hoạt UCABR Theo Tháng</h4>
@@ -6643,6 +6660,14 @@ const I18N = {
     'activar-h3': "Tổng Kích Hoạt – Postpaid / Prepaid / Total Theo Tháng (T5–T12 / 2026)",
     'activar-chart-h4': '📊 Biểu Đồ Cột Chồng – Kích Hoạt UCABR Theo Tháng',
     'activar-table-h4': '📋 Thống Kê Chi Tiết Kích Hoạt – Tổng UCABR',
+    'mix-chart-h4': "🥧 Tỷ Trọng Kích Hoạt Theo Nhóm Kênh (T12, ngày 1–6)",
+    'mix-table-h4': "📋 Kích Hoạt Theo Nhóm Kênh – T12 so T11 Cùng Kỳ (ngày 1–6)",
+    'mix-th-group': "Nhóm kênh",
+    'mix-th-total': "Tổng T12",
+    'mix-th-share': "Tỷ trọng",
+    'mix-th-prev': "T11 cùng kỳ",
+    'mix-th-sum': "Tổng",
+    'mix-note': "• PDV = Point of Sales + Point of Sales Type 7 · PR = Promotores · Store = Store Channel · ISLA & Mini Store = Islas BITEL + Mini Store · CĐ = CAB Dealer + Dealer Autorizado + Dealer Channel · AB = Agente BiPay + Negocios BiPay",
     'activar-note-box': "<strong>📌 Ghi chú nguồn số liệu:</strong><br>• Nguồn: file \"Activar ngày 7\" – từng thuê bao kích hoạt, chi nhánh <strong>UCABR</strong><br>• Postpaid / Prepaid: đếm theo cột <strong>sub_type</strong><br>• <strong>T12*</strong>: ngày 1–6 (đến 06/12/2026)<br>• <strong>T11</strong>: đủ tháng 01–30/11, file \"Activar tháng 11\"",
     'th-index': 'Chỉ số',
     'activar-cmp-chart-h4': "📊 So Sánh Cùng Kỳ – Kích Hoạt Ngày 1–6 (T11 vs T12)",
@@ -7189,6 +7214,14 @@ const I18N = {
     'activar-h3': "Activaciones totales – Postpaid / Prepaid / Total por mes (T5–T12 / 2026)",
     'activar-chart-h4': '📊 Gráfico de Barras Apiladas – Activaciones UCABR Mensual',
     'activar-table-h4': '📋 Estadísticas Detalladas de Activaciones – Total UCABR',
+    'mix-chart-h4': "🥧 Participación de Activaciones por Grupo de Canal (Dic, días 1–6)",
+    'mix-table-h4': "📋 Activaciones por Grupo de Canal – Dic vs Nov mismo periodo (días 1–6)",
+    'mix-th-group': "Grupo de canal",
+    'mix-th-total': "Total Dic",
+    'mix-th-share': "Participación",
+    'mix-th-prev': "Nov mismo periodo",
+    'mix-th-sum': "Total",
+    'mix-note': "• PDV = Point of Sales + Point of Sales Type 7 · PR = Promotores · Store = Store Channel · ISLA & Mini Store = Islas BITEL + Mini Store · CĐ = CAB Dealer + Dealer Autorizado + Dealer Channel · AB = Agente BiPay + Negocios BiPay",
     'activar-note-box': "<strong>📌 Nota de la fuente:</strong><br>• Fuente: archivo \"Activar día 7\" – activaciones de la sucursal <strong>UCABR</strong><br>• Postpaid / Prepaid: columna <strong>sub_type</strong><br>• <strong>T12*</strong>: días 1–6 (al 06/12/2026)<br>• <strong>T11</strong>: mes completo 01–30/11, archivo \"Activar tháng 11\"",
     'th-index': 'Indicador',
     'activar-cmp-chart-h4': "📊 Mismo período – Activaciones días 1–6 (T11 vs T12)",
@@ -7735,6 +7768,14 @@ const I18N = {
     'activar-h3': "Total activations – Postpaid / Prepaid / Total by month (M5–M12 / 2026)",
     'activar-chart-h4': '📊 Stacked Bar Chart – UCABR Activations by Month',
     'activar-table-h4': '📋 Detailed Activation Statistics – UCABR Total',
+    'mix-chart-h4': "🥧 Activation Share by Channel Group (Dec, days 1–6)",
+    'mix-table-h4': "📋 Activations by Channel Group – Dec vs Nov same period (days 1–6)",
+    'mix-th-group': "Channel group",
+    'mix-th-total': "Dec total",
+    'mix-th-share': "Share",
+    'mix-th-prev': "Nov same period",
+    'mix-th-sum': "Total",
+    'mix-note': "• PDV = Point of Sales + Point of Sales Type 7 · PR = Promotores · Store = Store Channel · ISLA & Mini Store = Islas BITEL + Mini Store · CĐ = CAB Dealer + Dealer Autorizado + Dealer Channel · AB = Agente BiPay + Negocios BiPay",
     'activar-note-box': "<strong>📌 Data source note:</strong><br>• Source: \"Activar day 7\" file – activations of branch <strong>UCABR</strong><br>• Postpaid / Prepaid: column <strong>sub_type</strong><br>• <strong>M12*</strong>: days 1–6 (to 06/12/2026)<br>• <strong>M11</strong>: full month 01–30/11, \"Activar tháng 11\" file",
     'th-index': 'Metric',
     'activar-cmp-chart-h4': "📊 Same period – Activations days 1–6 (M11 vs M12)",
@@ -9211,4 +9252,22 @@ function tpCharts(A, dl, l, T){
 })();
 </script>
 <!-- /MONTHBAR-JS -->
+
+<script id="channel-mix-chart">
+(function(){
+  var el=document.getElementById('chartChannelMix'); if(!el||!window.Chart) return;
+  var data=[781, 255, 58, 35, 463, 11], total=1603;
+  var pct=function(v){return (v/total*100).toFixed(1).replace('.',',')+'%';};
+  new Chart(el,{type:'pie',
+    data:{labels:['Kênh PDV', 'Kênh PR', 'Kênh Store', 'Kênh ISLA & Mini Store', 'Kênh CĐ', 'Kênh AB (BiPay)'],datasets:[{data:data,backgroundColor:['#0057A8', '#FFD100', '#1a8a3a', '#E87722', '#4FB3E8', '#7A5BA6'],borderColor:'#fff',borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,layout:{padding:8},plugins:{
+      legend:{position:'right',labels:{boxWidth:12,generateLabels:function(c){return c.data.labels.map(function(l,i){return {text:l+': '+pct(data[i]),fillStyle:c.data.datasets[0].backgroundColor[i],strokeStyle:'#fff',index:i};});}}},
+      tooltip:{callbacks:{label:function(x){return x.label+': '+x.raw+' ('+pct(x.raw)+')';}}}}},
+    plugins:[{id:'mixPct',afterDatasetsDraw:function(c){var g=c.ctx;c.getDatasetMeta(0).data.forEach(function(arc,i){
+      if(data[i]/total<0.05) return; var p=arc.tooltipPosition();
+      g.save();g.font='bold 13px Segoe UI, Arial';g.textAlign='center';g.textBaseline='middle';
+      g.fillStyle=(i===1||i===4)?'#003a75':'#fff';g.fillText(pct(data[i]),p.x,p.y);g.restore();});}}]
+  });
+})();
+</script>
 </body></html>
