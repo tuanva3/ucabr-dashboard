@@ -4062,7 +4062,7 @@
       <h4 data-i18n="mix-table-h4">📋 Kích Hoạt Theo Nhóm Kênh – T12 so T11 Cùng Kỳ (ngày 1–6)</h4>
       <table class="stats-table" style="font-size:0.8rem;">
         <thead><tr><th data-i18n="mix-th-group">Nhóm kênh</th><th>Postpaid</th><th>Prepaid</th><th data-i18n="mix-th-total">Tổng T12</th><th data-i18n="mix-th-share">Tỷ trọng</th><th data-i18n="mix-th-prev">T11 cùng kỳ</th><th>±%</th></tr></thead>
-        <tbody><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#0057A8;margin-right:6px;"></span>Kênh PDV</td><td>89</td><td>692</td><td><strong>781</strong></td><td>48,7%</td><td>783</td><td class="neg">-0,3%</td></tr><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#FFD100;margin-right:6px;"></span>Kênh PR</td><td>64</td><td>191</td><td><strong>255</strong></td><td>15,9%</td><td>339</td><td class="neg">-24,8%</td></tr><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#1a8a3a;margin-right:6px;"></span>Kênh Store</td><td>57</td><td>1</td><td><strong>58</strong></td><td>3,6%</td><td>69</td><td class="neg">-15,9%</td></tr><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#E87722;margin-right:6px;"></span>Kênh ISLA & Mini Store</td><td>28</td><td>7</td><td><strong>35</strong></td><td>2,2%</td><td>34</td><td class="pos">+2,9%</td></tr><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#4FB3E8;margin-right:6px;"></span>Kênh CĐ</td><td>218</td><td>245</td><td><strong>463</strong></td><td>28,9%</td><td>515</td><td class="neg">-10,1%</td></tr><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#7A5BA6;margin-right:6px;"></span>Kênh AB (BiPay)</td><td>1</td><td>10</td><td><strong>11</strong></td><td>0,7%</td><td>24</td><td class="neg">-54,2%</td></tr></tbody>
+        <tbody><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#0057A8;margin-right:6px;"></span>Kênh PDV</td><td>89</td><td>692</td><td><strong>781</strong></td><td>48,7%</td><td>783</td><td class="neg">-0,3%</td></tr><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#4FB3E8;margin-right:6px;"></span>Kênh CĐ</td><td>218</td><td>245</td><td><strong>463</strong></td><td>28,9%</td><td>515</td><td class="neg">-10,1%</td></tr><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#FFD100;margin-right:6px;"></span>Kênh PR</td><td>64</td><td>191</td><td><strong>255</strong></td><td>15,9%</td><td>339</td><td class="neg">-24,8%</td></tr><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#1a8a3a;margin-right:6px;"></span>Kênh Store</td><td>57</td><td>1</td><td><strong>58</strong></td><td>3,6%</td><td>69</td><td class="neg">-15,9%</td></tr><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#E87722;margin-right:6px;"></span>Kênh ISLA & Mini Store</td><td>28</td><td>7</td><td><strong>35</strong></td><td>2,2%</td><td>34</td><td class="pos">+2,9%</td></tr><tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#7A5BA6;margin-right:6px;"></span>Kênh AB (BiPay)</td><td>1</td><td>10</td><td><strong>11</strong></td><td>0,7%</td><td>24</td><td class="neg">-54,2%</td></tr></tbody>
         <tfoot><tr><td data-i18n="mix-th-sum">Tổng</td><td>457</td><td>1.146</td><td>1.603</td><td>100%</td><td>1.764</td><td>-9,1%</td></tr></tfoot>
       </table>
       <div class="note-box" data-i18n="mix-note">• PDV = Point of Sales + Point of Sales Type 7 · PR = Promotores · Store = Store Channel · ISLA & Mini Store = Islas BITEL + Mini Store · CĐ = CAB Dealer + Dealer Autorizado + Dealer Channel · AB = Agente BiPay + Negocios BiPay</div>
@@ -9256,17 +9256,17 @@ function tpCharts(A, dl, l, T){
 <script id="channel-mix-chart">
 (function(){
   var el=document.getElementById('chartChannelMix'); if(!el||!window.Chart) return;
-  var data=[781, 255, 58, 35, 463, 11], total=1603;
+  var data=[781, 463, 255, 58, 35, 11], total=1603;
   var pct=function(v){return (v/total*100).toFixed(1).replace('.',',')+'%';};
   new Chart(el,{type:'pie',
-    data:{labels:['Kênh PDV', 'Kênh PR', 'Kênh Store', 'Kênh ISLA & Mini Store', 'Kênh CĐ', 'Kênh AB (BiPay)'],datasets:[{data:data,backgroundColor:['#0057A8', '#FFD100', '#1a8a3a', '#E87722', '#4FB3E8', '#7A5BA6'],borderColor:'#fff',borderWidth:2}]},
+    data:{labels:["K\u00eanh PDV", "K\u00eanh C\u0110", "K\u00eanh PR", "K\u00eanh Store", "K\u00eanh ISLA & Mini Store", "K\u00eanh AB (BiPay)"],datasets:[{data:data,backgroundColor:["#0057A8", "#4FB3E8", "#FFD100", "#1a8a3a", "#E87722", "#7A5BA6"],borderColor:'#fff',borderWidth:2}]},
     options:{responsive:true,maintainAspectRatio:false,layout:{padding:8},plugins:{
       legend:{position:'right',labels:{boxWidth:12,generateLabels:function(c){return c.data.labels.map(function(l,i){return {text:l+': '+pct(data[i]),fillStyle:c.data.datasets[0].backgroundColor[i],strokeStyle:'#fff',index:i};});}}},
       tooltip:{callbacks:{label:function(x){return x.label+': '+x.raw+' ('+pct(x.raw)+')';}}}}},
     plugins:[{id:'mixPct',afterDatasetsDraw:function(c){var g=c.ctx;c.getDatasetMeta(0).data.forEach(function(arc,i){
       if(data[i]/total<0.05) return; var p=arc.tooltipPosition();
       g.save();g.font='bold 13px Segoe UI, Arial';g.textAlign='center';g.textBaseline='middle';
-      g.fillStyle=(i===1||i===4)?'#003a75':'#fff';g.fillText(pct(data[i]),p.x,p.y);g.restore();});}}]
+      g.fillStyle=/#(FFD100|4FB3E8)/.test(c.data.datasets[0].backgroundColor[i])?'#003a75':'#fff';g.fillText(pct(data[i]),p.x,p.y);g.restore();});}}]
   });
 })();
 </script>
