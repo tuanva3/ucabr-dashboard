@@ -9121,6 +9121,65 @@ function tpAgg(per, only){
   return { tot: tpStat(tot), prov: prov };
 }
 
+// ── Bảng so sánh thị phần theo quận: T12/2025 ↔ T11/2026, 4 nhà mạng (thêm 14/12/2026) – dùng chung cho mọi kỳ ──
+var TP_YOY_T = {
+ vi:{t:'📊 So sánh thị phần theo quận: hết T12/2025 → hết T11/2026', dist:'Quận', pop:'Dân số', sites:'Trạm BTS', rank:'Hạng', tot:'Tổng UCABR', op:'Nhà mạng', up:'Số quận tăng thị phần', dn:'Số quận giảm thị phần', ru:'Số quận tăng hạng', rd:'Số quận giảm hạng', rs:'Số quận giữ hạng', ucab:'Thị phần toàn UCABR', note:'📌 <strong>Nguồn:</strong> Weplan (Phòng Chiến lược, file "Thị phần Weplan T11.2026 các công nghệ", công nghệ ALL), số chốt tháng T12/2025 và T11/2026. ± là điểm %. Hạng 1 = thị phần cao nhất trong quận; ▲ tăng hạng, ▼ giảm hạng, = giữ hạng; "—" = không xếp hạng được (không có số liệu). <strong>(*)</strong> = quận dưới 2.000 Events ở một trong hai kỳ, chưa nên kết luận. Trạm BTS theo danh sách hiện hành (không phải số trạm tại T12/2025); Dân số theo INEI 2025. Bảng đếm số quận chỉ tính quận có số liệu cả hai kỳ (gồm cả quận (*)).'},
+ es:{t:'📊 Comparación por distrito: cierre dic-2025 → cierre nov-2026', dist:'Distrito', pop:'Población', sites:'Sitios BTS', rank:'Puesto', tot:'Total UCABR', op:'Operador', up:'Distritos que suben participación', dn:'Distritos que bajan participación', ru:'Distritos que suben de puesto', rd:'Distritos que bajan de puesto', rs:'Distritos que mantienen puesto', ucab:'Participación total UCABR', note:'📌 <strong>Fuente:</strong> Weplan (Área de Estrategia, archivo de participación T11/2026, tecnología ALL), cierres de dic-2025 y nov-2026. ± en puntos porcentuales. Puesto 1 = mayor participación del distrito; ▲ sube, ▼ baja, = mantiene; "—" = sin datos. <strong>(*)</strong> = distrito con menos de 2.000 Events en alguno de los dos periodos, no conviene concluir. Sitios BTS según la lista actual (no la de dic-2025); población INEI 2025. El conteo de distritos solo incluye los que tienen datos en ambos periodos (incluye los (*)).'},
+ en:{t:'📊 District comparison: end of Dec 2025 → end of Nov 2026', dist:'District', pop:'Population', sites:'BTS sites', rank:'Rank', tot:'UCABR total', op:'Operator', up:'Districts gaining share', dn:'Districts losing share', ru:'Districts up in rank', rd:'Districts down in rank', rs:'Districts same rank', ucab:'UCABR total share', note:'📌 <strong>Source:</strong> Weplan (Strategy Department, T11/2026 market-share file, technology ALL), month-end Dec 2025 and Nov 2026. ± in percentage points. Rank 1 = highest share in the district; ▲ up, ▼ down, = same; "—" = no data. <strong>(*)</strong> = district under 2,000 Events in either period, no firm conclusion. BTS sites per the current list (not as of Dec 2025); population INEI 2025. District counts include only districts with data in both periods (including (*)).'}
+};
+function tpYoyTable(l){
+  var T = TP_YOY_T[l] || TP_YOY_T.vi, M = TP_WP.months, i0 = M.indexOf('T12/2025'), i1 = M.indexOf('T11/2026');
+  var k0 = 'T12/25', k1 = 'T11/26', dash = '<span style="color:#aaa;">—</span>';
+  var C = 'text-align:center;white-space:nowrap;';
+  function get(ds, i){ var a = tpWpAgg(ds, 'ALL', i); return { t: a.t, p: a.p, r: a.v.map(function(x){ return x ? 1 + a.v.filter(function(y){ return y > x; }).length : null; }) }; }
+  function cells(a, b){
+    var r = '';
+    TP_OPS.forEach(function(op, k){
+      var ok = a.t && b.t, d = ok ? b.p[k] - a.p[k] : null, x = a.r[k], y = b.r[k], rk = dash;
+      if(x && y){ var up = x - y; rk = '#' + x + '→#' + y + ' ' + (up > 0 ? '<span class="pos">▲' + up + '</span>' : (up < 0 ? '<span class="neg">▼' + (-up) + '</span>' : '<span style="color:#888;">=</span>')); }
+      else if(x || y){ rk = (x ? '#' + x : '—') + '→' + (y ? '#' + y : '—'); }
+      r += '<td style="' + C + 'border-left:2px solid ' + TP_COL[op] + ';">' + (a.t ? tpP(a.p[k], l) : dash) + '</td>'
+         + '<td style="' + C + 'background:' + TP_TINT[op] + ';font-weight:700;">' + (b.t ? tpP(b.p[k], l) : dash) + '</td>'
+         + '<td style="' + C + '" class="' + (d === null ? '' : (d >= 0 ? 'pos' : 'neg')) + '">' + (d === null ? dash : tpPP(d, l)) + '</td>'
+         + '<td style="' + C + '">' + rk + '</td>';
+    });
+    return r;
+  }
+  var h = '<div class="content-row"><div class="table-card tp-yoy" style="flex:1;width:100%;max-width:100%;min-width:0;box-sizing:border-box;"><h4>' + T.t + '</h4><div style="overflow-x:auto;">'
+    + '<table class="stats-table tp-table" style="font-size:0.74rem;"><thead><tr><th rowspan="2">' + T.dist + '</th><th rowspan="2" style="text-align:center;">BC</th><th rowspan="2">' + T.pop + '</th><th rowspan="2" style="text-align:center;">' + T.sites + '</th>';
+  TP_OPS.forEach(function(op){ h += '<th colspan="4" style="text-align:center;background:' + TP_COL[op] + ';color:' + TP_TXT_ON[op] + ';">' + op + '</th>'; });
+  h += '</tr><tr>';
+  TP_OPS.forEach(function(){ h += '<th style="text-align:center;">' + k0 + '</th><th style="text-align:center;">' + k1 + '</th><th style="text-align:center;">±</th><th style="text-align:center;">' + T.rank + '</th>'; });
+  h += '</tr></thead><tbody>';
+  var cnt = TP_OPS.map(function(){ return { up:[], dn:0, ru:0, rd:0, rs:0 }; }); cnt.forEach(function(c){ c.up = 0; });
+  var all = [], allSites = 0, allPop = 0;
+  TP_PROV.forEach(function(pr){
+    var sites = 0, pop = 0, bcs = {};
+    pr[1].forEach(function(d){ sites += TP_SITES[d] || 0; pop += TP_POP[d] || 0; all.push(d); ((TP_BC[d] || '').match(/UCABC\d+/g) || []).forEach(function(b){ bcs[b] = 1; }); });
+    allSites += sites; allPop += pop;
+    h += '<tr class="tp-sub"><td style="white-space:nowrap;">📍 ' + pr[0] + '</td><td style="' + C + '">' + (Object.keys(bcs).sort().join(' + ') || '—') + '</td><td>' + tpN(pop, l) + '</td><td style="text-align:center;">' + sites + '</td>' + cells(get(pr[1], i0), get(pr[1], i1)) + '</tr>';
+    pr[1].slice().sort(function(a,b){ return (TP_POP[b] || 0) - (TP_POP[a] || 0); }).forEach(function(d){
+      var a = get([d], i0), b = get([d], i1), low = a.t < 2000 || b.t < 2000;
+      if(a.t && b.t) TP_OPS.forEach(function(op, k){
+        var c = cnt[k], dd = b.p[k] - a.p[k]; if(dd > 1e-9) c.up++; else if(dd < -1e-9) c.dn++;
+        if(a.r[k] && b.r[k]){ if(b.r[k] < a.r[k]) c.ru++; else if(b.r[k] > a.r[k]) c.rd++; else c.rs++; }
+      });
+      h += '<tr><td style="white-space:nowrap;"><strong>' + d + '</strong>' + (low ? ' (*)' : '') + '</td><td style="' + C + '">' + (TP_BC[d] || '—') + '</td><td>' + (TP_POP[d] ? tpN(TP_POP[d], l) : '—') + '</td><td style="text-align:center;">' + (TP_SITES[d] || 0) + '</td>' + cells(a, b) + '</tr>';
+    });
+  });
+  var A = get(all, i0), B = get(all, i1);
+  h += '<tr class="tp-sub"><td style="white-space:nowrap;">' + T.tot + '</td><td></td><td>' + tpN(allPop, l) + '</td><td style="text-align:center;">' + allSites + '</td>' + cells(A, B) + '</tr></tbody></table></div>';
+  h += '<div style="overflow-x:auto;margin-top:14px;"><table class="stats-table tp-table tp-yoy-sum"><thead><tr><th>' + T.op + '</th><th style="text-align:center;">' + T.ucab + '</th><th style="text-align:center;">±</th><th style="text-align:center;">' + T.rank + '</th>'
+     + [T.up, T.dn, T.ru, T.rd, T.rs].map(function(x){ return '<th style="text-align:center;">' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
+  TP_OPS.forEach(function(op, k){
+    var d = B.p[k] - A.p[k], c = cnt[k], up = A.r[k] - B.r[k];
+    h += '<tr><td style="background:' + TP_COL[op] + ';color:' + TP_TXT_ON[op] + ';font-weight:800;">' + op + '</td><td style="' + C + '">' + tpP(A.p[k], l) + ' → <strong>' + tpP(B.p[k], l) + '</strong></td><td style="' + C + '" class="' + (d >= 0 ? 'pos' : 'neg') + '">' + tpPP(d, l) + '</td><td style="' + C + '">#' + A.r[k] + '→#' + B.r[k] + ' ' + (up > 0 ? '<span class="pos">▲' + up + '</span>' : (up < 0 ? '<span class="neg">▼' + (-up) + '</span>' : '=')) + '</td>'
+       + [c.up, c.dn, c.ru, c.rd, c.rs].map(function(x){ return '<td style="text-align:center;">' + x + '</td>'; }).join('') + '</tr>';
+  });
+  h += '</tbody></table></div><div class="note-box blue">' + T.note + '</div></div></div>';
+  return h;
+}
+
 function tpRender(){
   var root = document.getElementById('tp-root'); if(!root) return;
   var l = tpLang(), T0 = TP_T[l], TPN = 0; TP_PROV.forEach(function(pr){ TPN += pr[1].length; });
@@ -9164,6 +9223,7 @@ function tpRender(){
   h += '<div class="content-row"><div class="chart-card"><h4>' + T.c3 + '</h4><div class="tp-pbtns">'
      + pb.map(function(pn){ return '<button class="tp-pbtn' + (pn === TP_DIST_PROV ? ' active' : '') + '" onclick="TP_DIST_PROV=\'' + pn + '\';tpRender();">' + (pn === '*' ? T.allP : pn) + '</button>'; }).join('')
      + '</div><div style="position:relative;height:380px;"><canvas id="chartTpDist"></canvas></div></div></div>';
+  h += tpYoyTable(l);
   // Bảng
   var th = 'style="text-align:center;"';
   h += '<div class="content-row"><div class="table-card" style="flex:1;width:100%;max-width:100%;min-width:0;box-sizing:border-box;"><h4>' + T.t1 + '</h4><div style="overflow-x:auto;">'
